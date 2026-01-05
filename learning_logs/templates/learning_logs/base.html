@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>learning Log</title>
+
+  {% load django_bootstrap5 %}
+  {% bootstrap_css %}
+  {% bootstrap_javascript %}
+
+</head> 
+<body>
+  <!-- navbar：基础导航栏类 -->
+  <!-- navbar-expand-md：在中等屏幕（≥768px）及以上展开，小屏幕折叠 -->
+  <!-- navbar-light：浅色主题导航栏 -->
+  <!-- mb-4：下边距 4 个单位（margin-bottom: 1.5rem） border：添加边框-->
+  <nav class="navbar navbar-expand-md navbar-light mb-4 border">
+    <!-- 导航栏内容容器 container-fluid：宽度 100% 的流体容器（占满整个屏幕宽度）-->
+    <div class="container-fluid">
+      <!-- 网站品牌/logo 链接 navbar-brand - Bootstrap 导航栏品牌样式-->
+      <a class="navbar-brand" href="{% url 'learning_logs:index' %}">
+        Learning Log</a>
+      <!-- 小屏幕上显示的三条横线图标（汉堡菜单）移动端 -->
+      <!-- data-bs-toggle="collapse"：点击时触发折叠功能 -->
+      <!-- data-bs-target="#navbarCollapse"：控制 id 为 "navbarCollapse" 的元素 -->
+      <!-- aria-*：无障碍访问属性，辅助屏幕阅读器理解 -->
+      <!-- navbar-toggler-icon：显示三条横线图标 -->
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+        data-bs-target="#navbarCollapse" aria-controls="navbarCollapse"
+        aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <!-- 可折叠的导航内容区域 id：navbarCollapse - 与按钮的 data-bs-target 对应-->
+      <!-- collapse：初始状态为折叠-->
+      <!-- navbar-collapse：导航栏折叠区域-->
+      <div class="collapse navbar-collapse" id="navbarCollapse">
+        <!-- 导航链接列表容器 navbar-nav：导航栏专用列表 -->
+        <!-- me-auto：右边距自动（margin-end: auto），推挤后续元素 -->
+        <!-- mb-2 mb-md-0：响应式下边距设置 -->
+        <ul class="navbar-nav me-auto mb-2 mb-md-0">
+          <!-- nav-item：导航项目 -->
+          <li class="nav-item">
+            <!-- nav-link：导航链接样式 -->
+            <a class="nav-link" href="{% url 'learning_logs:topics' %}">
+              Topics</a></li>
+        </ul> <!-- 定义导航栏左侧链接的代码到此结束 -->
+
+        <!-- 与账户相关的连接 -->
+        <ul class="navbar-nav ms-auto mb-2 mb-md-0" >
+
+          {% if user.is_authenticated %}
+            <li class="nav-item">
+              <span class="navbar-text me-2">Hello, {{user.username}}.
+                </span></li>
+          {% else %}
+            <li class="nav-item">
+              <a href="{% url 'accounts:register' %}" class="nav-link">
+                Register</a></li>
+            <li class="nav-item">
+              <a href="{% url 'accounts:login' %}" class="nav-link">
+                Login</a></li>
+          {% endif %}
+
+        </ul> <!-- 与账户相关的连接到此结束 -->
+
+        {% if user.is_authenticated %}
+          <form action="{% url 'accounts:logout' %}" method='post'>
+            {% csrf_token %}
+            <button name='submit' class='btn btn-outline-secondary btn-sm'>
+              Log out</button>
+          </form>
+        {% endif %}
+
+      </div> <!-- 定义导航栏可折叠部分的代码到此结束 -->
+
+    </div> <!-- 定义导航栏容器的代码到此结束 -->
+  </nav> <!-- 定义导航栏的代码到此结束 -->
+
+  <main class="container">
+    <div class="pb-2 mb-2 border-bottom">
+      {% block page_header %}{% endblock page_header %}
+    </div>
+    <div>
+      {% block content %}{% endblock content %}
+    </div>
+  </main>
+      
+
+
+</body>
+</html>
+  
+        
